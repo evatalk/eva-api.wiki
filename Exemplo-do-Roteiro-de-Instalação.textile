@@ -1,39 +1,39 @@
-1. Instalação de dependências:
+# Instalação de dependências:
 <pre>
 # apt-get update
 # apt-get install git
 </pre>
-1. Instalação do interpretador PHP
+# Instalação do interpretador PHP
 -Obs: Necessário ativar o contrib e non-free no source.list (ref: https://www.linode.com/docs/websites/apache/install-php-fpm-and-apache-on-debian-8)-
 <pre>
 # apt-get update
 # apt-get install apache2 php7.0-fpm
 </pre>
-## Instalar dependência de bibliotecas PHP:
+# Instalar dependência de bibliotecas PHP:
 <pre>
 # apt-get update
 # apt-get install php7.0-xmlrpc php-token-stream php7.0-pgsql php7.0-mbstring php7.0-gd php7.0-xml php7.0-zip php7.0-curl
 </pre>
-## Habilitar os módulos necessários do servidor web:
+# Habilitar os módulos necessários do servidor web:
 <pre>
 a2enmod rewrite ssl actions
 </pre>
-## Instalar pacote do banco de dados:
+# Instalar pacote do banco de dados:
 <pre>
 # apt-get update
 # apt-get install postgresql
 </pre>
-## Criar base de dados e usuário que poderá acessar a base (comandos executados dentro do console do Postgres):
+# Criar base de dados e usuário que poderá acessar a base (comandos executados dentro do console do Postgres):
 <pre>
 CREATE ROLE secretaria_user LOGIN ENCRYPTED PASSWORD 'secretaria_user' NOINHERIT VALID UNTIL 'infinity';
 CREATE DATABASE secretaria_virtual WITH ENCODING='UTF8' OWNER=secretaria_user;
 </pre>
-## Instalar Conector SQL Server
+# Instalar Conector SQL Server
 <pre>
 sudo apt-get install php7.0-sybase
 </pre>
 Note: That is correct, the MS SQL extension is in the “php5-sybase” package.
-## Cria bloco de configuração para conexão com base do WebCef no arquivo /etc/freetds/freetds.conf:
+# Cria bloco de configuração para conexão com base do WebCef no arquivo /etc/freetds/freetds.conf:
 <pre>
 [webcef]
         host = 10.224.8.27
@@ -47,7 +47,7 @@ Note: That is correct, the MS SQL extension is in the “php5-sybase” package.
         tds version = 8.0
         client charset = UTF-8
 </pre>
-## Instalar Composer:
+# Instalar Composer:
 <pre>
 # apt-get update
 # apt-get install composer
@@ -56,24 +56,24 @@ Verificar a instalação
 <pre>
 composer --version
 </pre>
-## Clonar o projeto no repositório git:
+# Clonar o projeto no repositório git:
 <pre>
 # mkdir /opt/secretaria-escolavirtual
 # cd /opt/secretaria-escolavirtual
 # git clone https://gitlab.enap.gov.br/escolavirtual/secretariavirtual.git .
 </pre>
-## Instalar as dependências do projeto via Composer (iremos utilizar na versão nova do Debian - Strech):
+# Instalar as dependências do projeto via Composer (iremos utilizar na versão nova do Debian - Strech):
 Obs: O Composer irá buscar todas as dependências que estão descritas no arquivo composer.json, que está na raiz do projeto.
 <pre>
 # cd /opt/secretaria-escolavirtual
 # composer install
 </pre>
-## Criar arquivo .env:
+# Criar arquivo .env:
 <pre>
 # cd /opt/secretaria-escolavirtual
 # cp  .env.example .env
 </pre>
-## Gerar a chave da aplicação:
+# Gerar a chave da aplicação:
 Obs: Essa chave será utilizada para criar sessões de usuários e os se relacionar com os aspectos de criptografia do sistema.
 <pre>
 # php artisan key:generate 
