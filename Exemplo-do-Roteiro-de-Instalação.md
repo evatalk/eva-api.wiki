@@ -1,11 +1,11 @@
-h1. Exemplo Roteiro de Instalação
+# Exemplo Roteiro de Instalação
 
-# Instalação de dependências:
+## Instalação de dependências:
 <pre>
 # apt-get update
 # apt-get install git
 </pre>
-# Instalação do interpretador PHP
+## Instalação do interpretador PHP
 -Obs: Necessário ativar o contrib e non-free no source.list (ref: https://www.linode.com/docs/websites/apache/install-php-fpm-and-apache-on-debian-8)-
 <pre>
 # apt-get update
